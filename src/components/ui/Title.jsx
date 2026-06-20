@@ -1,0 +1,32 @@
+import { ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
+
+export const Title = ({ title, visibleButton = true, href = "/", id, variant = "default" }) => {
+
+    const isHome = variant === 'home';
+
+    if (isHome) {
+        return (
+            <div className="flex items-center justify-between w-full">
+                {/* Left Title */}
+                <h2 id={id} className="font-figtree text-[20px] font-bold text-slate-800">
+                    {title}
+                </h2>
+
+                {visibleButton && (
+                    <Link to={href} className="flex items-center gap-0.5 bg-white rounded-full px-3 py-1.5 text-[13px] font-semibold text-slate-700 no-underline" aria-label={`Ver todo sobre ${title}`}>
+                        Ver todo <ChevronRight size={14} />
+                    </Link>
+                )}
+
+            </div>
+        );
+    }
+
+    return (
+        <div className="flex flex-col items-center text-center">
+            <h2 className="text-2x1 font-semibold text-slate-800">{title}</h2>
+        </div>
+    )
+
+}
