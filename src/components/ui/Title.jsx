@@ -1,7 +1,7 @@
 import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-export const Title = ({ title, visibleButton = true, href = "/", id, variant = "default" }) => {
+const Title = ({ title, visibleButton = true, href = "/", id, variant = "default" }) => {
 
     const isHome = variant === 'home';
 
@@ -30,3 +30,5 @@ export const Title = ({ title, visibleButton = true, href = "/", id, variant = "
     )
 
 }
+
+export default Title
